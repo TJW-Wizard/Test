@@ -1,0 +1,114 @@
+---
+title: "Quarto Workshop Presentation"
+author: 'Tom Coenen'
+format: 
+  revealjs: 
+    code-line-numbers: false
+    theme: solarized
+    slide-number: c/t
+    toc: true
+    toc-title: 'Fabulous ToC Title'
+    csl: 'apa.csl' 
+    embed-resources: true
+    transition: fade
+    bibliography: 'bibfile.bib'
+    echo: true
+    warning: false
+    incremental: true
+    logo: './TUE_logo.png' 
+editor: source
+---
+
+
+```{r}
+#| message: false
+#| warning: false
+#| include: false
+#| results: false
+
+# Importing libraries
+library(readxl)
+library(tidyverse)
+```
+
+
+## Introduction
+
+This presentation will discuss some descriptive statistics and explore the possibilities in Quarto.
+
+## Descriptive statistics 
+- general code^[random citation: @adan2012]
+```{r}
+#| results: false
+#Import Data
+dataset <- as.data.frame(read_xls(path ='./Data/Sara_dataset.xls', col_names = TRUE))
+
+#Make a summary table:
+summary(dataset)
+```
+
+
+## Descritpive statistics {.unlisted .scrollable}
+
+- specific code^[random citation: @adan2012]
+
+
+```{.r code-line-numbers="|2|5"}
+#Import Data
+dataset <- as.data.frame(read_xls(path ='./Data/Sara_dataset.xls', col_names = TRUE))
+
+#Make a summary table:
+summary(dataset)
+```
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| output: column
+
+#Import Data
+dataset <- as.data.frame(read_xls(path ='./Data/Sara_dataset.xls', col_names = TRUE))
+
+#Make a summary table:
+summary(dataset)
+```
+
+
+## Incremental list {.smaller .scrollable}
+
+:::: {.columns}
+
+::: {.column width = "50%" }
+
+- This
+- is
+- a 
+- list
+- of
+- words
+
+:::
+
+::: {.column width= "50%"}
+
+- that
+- incrementally
+- appear
+- one
+- by
+- one 
+
+:::
+
+::::
+
+## Image
+![](./workshop_stock.jpg){#fig-workshop fig-align}
+
+## Image {.unlisted}
+
+#Refer to the previous picture:
+
+@fig-workshop
+
